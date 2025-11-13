@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaga - Clone Profesional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+        }
+
+        #gameCanvas {
+            border: 2px solid #0f0;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .controls-info {
+            color: #0f0;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .controls-info p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div class="controls-info">
+            <p>⬅️ ➡️ FLECHAS para mover | ESPACIO para disparar | P para pausar</p>
+            <p>ESC para volver al menú</p>
+        </div>
+    </div>
+
+    <!-- Core Systems -->
+    <script type="module" src="src/config.js"></script>
+    <script type="module" src="src/core/InputManager.js"></script>
+    <script type="module" src="src/core/AudioManager.js"></script>
+    <script type="module" src="src/core/AssetManager.js"></script>
+    <script type="module" src="src/core/CollisionManager.js"></script>
+    <script type="module" src="src/core/SceneManager.js"></script>
+
+    <!-- Entities -->
+    <script type="module" src="src/entities/Entity.js"></script>
+    <script type="module" src="src/entities/Bullet.js"></script>
+    <script type="module" src="src/entities/EnemyBullet.js"></script>
+    <script type="module" src="src/entities/Player.js"></script>
+    <script type="module" src="src/entities/Enemy.js"></script>
+    <script type="module" src="src/entities/BasicEnemy.js"></script>
+    <script type="module" src="src/entities/ZigzagEnemy.js"></script>
+    <script type="module" src="src/entities/FastEnemy.js"></script>
+    <script type="module" src="src/entities/Boss.js"></script>
+    <script type="module" src="src/entities/PowerUp.js"></script>
+
+    <!-- Systems -->
+    <script type="module" src="src/systems/SpawnSystem.js"></script>
+    <script type="module" src="src/systems/ScoreSystem.js"></script>
+    <script type="module" src="src/systems/LevelSystem.js"></script>
+
+    <!-- UI -->
+    <script type="module" src="src/ui/HUD.js"></script>
+    <script type="module" src="src/ui/ParallaxBackground.js"></script>
+
+    <!-- Scenes -->
+    <script type="module" src="src/scenes/Scene.js"></script>
+    <script type="module" src="src/scenes/MenuScene.js"></script>
+    <script type="module" src="src/scenes/GameScene.js"></script>
+    <script type="module" src="src/scenes/GameOverScene.js"></script>
+
+    <!-- Game Loop -->
+    <script type="module" src="src/game.js"></script>
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
